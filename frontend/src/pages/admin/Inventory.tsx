@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { inventoryService } from '../../services';
 import { InventoryMovement, ProductVariant } from '../../types';
 import { formatDateTime } from '../../utils/helpers';
+import { PageHeader, RecordGrid, RecordTile, Empty, primaryButton } from '../../components/admin/bento';
 
 const Inventory = () => {
   const [stock, setStock] = useState<any[]>([]);
@@ -77,14 +78,13 @@ const Inventory = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="font-serif text-xl font-bold text-shoe-dark">Gestión de Inventario</h2>
-        <button onClick={() => setShowMovement(true)} className="px-5 py-2 bg-shoe-brown text-white rounded-full text-sm font-semibold hover:bg-shoe-tan transition">
-          + Registrar movimiento
-        </button>
-      </div>
+      <PageHeader
+        title="Inventario"
+        subtitle="Stock, movimientos y alertas"
+        actions={<button onClick={() => setShowMovement(true)} className={primaryButton}>+ Registrar movimiento</button>}
+      />
 
-      <div className="flex gap-2 mb-6">
+      <div className="flex gap-2 mb-5 overflow-x-auto no-scrollbar">
         <button className={tabClass('stock')} onClick={() => setTab('stock')}>Stock actual</button>
         <button className={tabClass('movimientos')} onClick={() => setTab('movimientos')}>Movimientos</button>
         <button className={tabClass('alertas')} onClick={() => setTab('alertas')}>
@@ -93,110 +93,72 @@ const Inventory = () => {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-shoe-muted">Cargando...</div>
+        <p className="py-12 text-center text-sm text-shoe-muted">Cargando…</p>
       ) : tab === 'stock' ? (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <div className="p-4 flex">
-            <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value)} className="px-3 py-2 text-sm border border-shoe-200 rounded-lg">
+        <>
+          <div className="mb-4">
+            <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value)} className="px-4 py-2 text-sm bg-white border border-shoe-200 rounded-full focus:outline-none">
               <option value="">Todos los estados</option>
               <option value="disponible">Disponible</option>
               <option value="stock_bajo">Stock bajo</option>
               <option value="agotado">Agotado</option>
             </select>
           </div>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3">SKU</th>
-                <th className="px-4 py-3">Categoría</th>
-                <th className="px-4 py-3">Marca</th>
-                <th className="px-4 py-3">Stock</th>
-                <th className="px-4 py-3">Mínimo</th>
-                <th className="px-4 py-3">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stock.map(p => (
-                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3 font-medium">{p.nombre}</td>
-                  <td className="px-4 py-3 text-shoe-muted">{p.sku}</td>
-                  <td className="px-4 py-3">{p.categoria?.nombre}</td>
-                  <td className="px-4 py-3">{p.marca?.nombre}</td>
-                  <td className="px-4 py-3 font-bold">{p.totalStock}</td>
-                  <td className="px-4 py-3 text-shoe-muted">{p.stockMinimo}</td>
-                  <td className="px-4 py-3">
-                    <span className={estadoBadge(p.estadoStock)}>
-                      {p.estadoStock === 'stock_bajo' ? 'Stock bajo' : p.estadoStock === 'agotado' ? 'Agotado' : 'Disponible'}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+          <RecordGrid>
+            {stock.length === 0 && <Empty>No hay productos en este estado.</Empty>}
+            {stock.map(p => (
+              <RecordTile
+                key={p.id}
+                title={p.nombre}
+                subtitle={`${p.sku} · ${p.marca?.nombre ?? ''}`}
+                badge={<span className={estadoBadge(p.estadoStock)}>
+                  {p.estadoStock === 'stock_bajo' ? 'Stock bajo' : p.estadoStock === 'agotado' ? 'Agotado' : 'Disponible'}
+                </span>}
+                meta={[
+                  { label: 'Stock', value: p.totalStock },
+                  { label: 'Mínimo', value: p.stockMinimo },
+                  { label: 'Categoría', value: p.categoria?.nombre ?? '—' }
+                ]}
+              />
+            ))}
+          </RecordGrid>
+        </>
       ) : tab === 'movimientos' ? (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">Fecha</th>
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3">Talla/Color</th>
-                <th className="px-4 py-3">Tipo</th>
-                <th className="px-4 py-3">Cantidad</th>
-                <th className="px-4 py-3">Motivo</th>
-                <th className="px-4 py-3">Usuario</th>
-              </tr>
-            </thead>
-            <tbody>
-              {movements.map(m => (
-                <tr key={m.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3 text-shoe-muted">{formatDateTime(m.fecha)}</td>
-                  <td className="px-4 py-3">{m.variante?.producto?.nombre || '-'}</td>
-                  <td className="px-4 py-3">{m.variante?.talla}/{m.variante?.color}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full font-semibold ${
-                      m.tipo === 'entrada' ? 'bg-green-100 text-green-700'
-                      : m.tipo === 'salida' ? 'bg-red-100 text-red-700'
-                      : 'bg-shoe-100 text-shoe-brown'
-                    }`}>
-                      {m.tipo}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 font-bold">{m.tipo === 'ajuste' ? m.cantidad : `${m.tipo === 'entrada' ? '+' : '−'}${m.cantidad}`}</td>
-                  <td className="px-4 py-3 text-shoe-muted">{m.motivo || '-'}</td>
-                  <td className="px-4 py-3">{m.usuario?.nombre} {m.usuario?.apellido}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {alerts.length === 0 ? (
-            <p className="text-center text-shoe-muted py-10">No hay alertas de stock.</p>
-          ) : alerts.map((a, i) => (
-            <div key={i} className={`bg-white rounded-2xl border p-4 mb-3 ${a.estado === 'agotado' ? 'border-red-200' : 'border-orange-200'}`}>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{a.nombre}</p>
-                  <p className="text-sm text-shoe-muted">
-                    {a.sku} · Talla {a.talla} · {a.color}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <span className={estadoBadge(a.estado)}>
-                    {a.estado === 'agotado' ? 'Agotado' : `Stock: ${a.stock}`}
-                  </span>
-                  {a.estado === 'stock_bajo' && (
-                    <p className="text-xs text-shoe-muted mt-1">Mínimo: {a.stockMinimo}</p>
-                  )}
-                </div>
-              </div>
-            </div>
+        <RecordGrid>
+          {movements.length === 0 && <Empty>Todavía no hay movimientos.</Empty>}
+          {movements.map(m => (
+            <RecordTile
+              key={m.id}
+              title={m.variante?.producto?.nombre || '—'}
+              subtitle={`${m.variante?.talla}/${m.variante?.color} · ${formatDateTime(m.fecha)}`}
+              badge={<span className={`badge ${
+                m.tipo === 'entrada' ? 'bg-green-50 text-green-800'
+                : m.tipo === 'salida' ? 'bg-red-50 text-red-800'
+                : 'bg-shoe-cream text-shoe-800'
+              }`}>{m.tipo}</span>}
+              meta={[
+                { label: 'Cantidad', value: m.tipo === 'ajuste' ? m.cantidad : `${m.tipo === 'entrada' ? '+' : '−'}${m.cantidad}` },
+                { label: 'Usuario', value: m.usuario ? `${m.usuario.nombre} ${m.usuario.apellido}` : '—' },
+                { label: 'Motivo', value: m.motivo || '—' }
+              ]}
+            />
           ))}
-        </div>
+        </RecordGrid>
+      ) : (
+        <RecordGrid>
+          {alerts.length === 0 && <Empty>No hay alertas de stock.</Empty>}
+          {alerts.map((a, i) => (
+            <RecordTile
+              key={i}
+              title={a.nombre}
+              subtitle={`${a.sku} · Talla ${a.talla} · ${a.color}`}
+              badge={<span className={estadoBadge(a.estado)}>
+                {a.estado === 'agotado' ? 'Agotado' : `Stock: ${a.stock}`}
+              </span>}
+              meta={a.estado === 'stock_bajo' ? [{ label: 'Mínimo', value: a.stockMinimo }] : []}
+            />
+          ))}
+        </RecordGrid>
       )}
 
       {/* MODAL MOVIMIENTO */}

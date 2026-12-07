@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { reportService, orderService } from '../../services';
 import { formatPrice, downloadJSON } from '../../utils/helpers';
+import { PageHeader, RecordGrid, RecordTile, ghostButton } from '../../components/admin/bento';
 
 const Reports = () => {
   const [tab, setTab] = useState('ventas');
@@ -69,16 +70,19 @@ const Reports = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="font-serif text-xl font-bold text-shoe-dark">Reportes</h2>
-        <div className="flex gap-2 flex-wrap">
-          <button onClick={exportVentas} className="px-4 py-2 text-sm border border-shoe-tan text-shoe-brown rounded-full hover:bg-shoe-cream">Exportar ventas</button>
-          <button onClick={exportInventario} className="px-4 py-2 text-sm border border-shoe-tan text-shoe-brown rounded-full hover:bg-shoe-cream">Exportar inventario</button>
-          <button onClick={exportPedidos} className="px-4 py-2 text-sm border border-shoe-tan text-shoe-brown rounded-full hover:bg-shoe-cream">Exportar pedidos</button>
-        </div>
-      </div>
+      <PageHeader
+        title="Reportes"
+        subtitle="Ventas, inventario y productos"
+        actions={
+          <>
+            <button onClick={exportVentas} className={ghostButton}>Exportar ventas</button>
+            <button onClick={exportInventario} className={ghostButton}>Exportar inventario</button>
+            <button onClick={exportPedidos} className={ghostButton}>Exportar pedidos</button>
+          </>
+        }
+      />
 
-      <div className="flex gap-2 mb-6 flex-wrap">
+      <div className="flex gap-2 mb-5 flex-wrap">
         <button className={tabClass('ventas')} onClick={() => setTab('ventas')}>Ventas</button>
         <button className={tabClass('inventario')} onClick={() => setTab('inventario')}>Inventario</button>
         <button className={tabClass('productos')} onClick={() => setTab('productos')}>Productos</button>
@@ -165,65 +169,41 @@ const Reports = () => {
           </div>
         </div>
       ) : tab === 'inventario' ? (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3">Categoría</th>
-                <th className="px-4 py-3">Marca</th>
-                <th className="px-4 py-3">Stock</th>
-                <th className="px-4 py-3">Mínimo</th>
-                <th className="px-4 py-3">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {inventario.map(p => (
-                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3 font-medium">{p.nombre} <span className="text-xs text-shoe-muted">({p.sku})</span></td>
-                  <td className="px-4 py-3">{p.categoria}</td>
-                  <td className="px-4 py-3">{p.marca}</td>
-                  <td className="px-4 py-3 font-bold">{p.stock_total}</td>
-                  <td className="px-4 py-3 text-shoe-muted">{p.stock_minimo}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${
-                      p.estado === 'agotado' ? 'bg-red-100 text-red-700'
-                      : p.estado === 'stock_bajo' ? 'bg-orange-100 text-orange-700'
-                      : 'bg-green-100 text-green-700'
-                    }`}>
-                      {p.estado === 'stock_bajo' ? 'Stock bajo' : p.estado === 'agotado' ? 'Agotado' : 'Disponible'}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RecordGrid>
+          {inventario.map(p => (
+            <RecordTile
+              key={p.id}
+              title={p.nombre}
+              subtitle={`${p.sku} · ${p.marca ?? ''}`}
+              badge={<span className={`badge ${
+                p.estado === 'agotado' ? 'bg-red-50 text-red-800'
+                : p.estado === 'stock_bajo' ? 'bg-orange-50 text-orange-800'
+                : 'bg-green-50 text-green-800'
+              }`}>
+                {p.estado === 'stock_bajo' ? 'Stock bajo' : p.estado === 'agotado' ? 'Agotado' : 'Disponible'}
+              </span>}
+              meta={[
+                { label: 'Categoría', value: p.categoria ?? '—' },
+                { label: 'Stock', value: p.stock_total },
+                { label: 'Mínimo', value: p.stock_minimo }
+              ]}
+            />
+          ))}
+        </RecordGrid>
       ) : (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">#</th>
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3">Marca</th>
-                <th className="px-4 py-3">Unidades</th>
-                <th className="px-4 py-3">Ingreso</th>
-              </tr>
-            </thead>
-            <tbody>
-              {masVendidos.map((p, i) => (
-                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3">{i + 1}</td>
-                  <td className="px-4 py-3 font-medium">{p.nombre}</td>
-                  <td className="px-4 py-3">{p.marca}</td>
-                  <td className="px-4 py-3 font-bold">{p.unidades_vendidas}</td>
-                  <td className="px-4 py-3 font-semibold text-shoe-brown">{formatPrice(Number(p.ingreso))}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RecordGrid>
+          {masVendidos.map((p, i) => (
+            <RecordTile
+              key={p.id}
+              title={`#${i + 1} ${p.nombre}`}
+              subtitle={p.marca}
+              meta={[
+                { label: 'Unidades', value: p.unidades_vendidas },
+                { label: 'Ingreso', value: formatPrice(Number(p.ingreso)) }
+              ]}
+            />
+          ))}
+        </RecordGrid>
       )}
     </div>
   );

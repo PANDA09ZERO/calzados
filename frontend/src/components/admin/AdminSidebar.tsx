@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Sneaker, Chart, Package, ShoppingCart, Users, ClipboardList, Tag, User, TrendingUp, Clock, Settings
@@ -19,6 +20,9 @@ const links = [
 // Escritorio: columna lateral. Celular: fila deslizable arriba.
 const AdminSidebar = () => {
   const location = useLocation();
+  const [more, setMore] = useState(false);
+  const principales = links.slice(0, 4);
+  const resto = links.slice(4);
   const isActive = (link: (typeof links)[number]) =>
     link.end ? location.pathname === link.to : location.pathname.startsWith(link.to);
 
@@ -58,19 +62,56 @@ const AdminSidebar = () => {
         </Link>
       </aside>
 
-      <nav className="md:hidden px-4 py-3 flex gap-2 overflow-x-auto no-scrollbar bg-white border-b border-shoe-200 sticky top-0 z-40">
-        {links.map(link => (
-          <Link
-            key={link.to}
-            to={link.to}
-            aria-current={isActive(link) ? 'page' : undefined}
-            className={`shrink-0 px-3.5 py-1.5 text-sm rounded-full transition-colors ${
-              isActive(link) ? 'bg-shoe-dark text-white font-semibold' : 'bg-shoe-100 text-shoe-700'
+      {/* Celular: barra inferior con las secciones principales y "Más" para el resto */}
+      {more && (
+        <>
+          <div className="md:hidden fixed inset-0 z-40 bg-shoe-dark/20" onClick={() => setMore(false)} />
+          <div className="md:hidden fixed bottom-24 inset-x-3 z-50 bg-white rounded-3xl border border-shoe-200 shadow-lift p-3 grid grid-cols-2 gap-2">
+            {resto.map(link => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMore(false)}
+                aria-current={isActive(link) ? 'page' : undefined}
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl text-sm ${
+                  isActive(link) ? 'bg-shoe-dark text-white' : 'text-shoe-800 hover:bg-shoe-100'
+                }`}
+              >
+                <link.icon size={17} />
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none">
+        <div className="pointer-events-auto mx-auto max-w-md grid grid-cols-5 gap-1 p-1.5 rounded-3xl bg-white/95 backdrop-blur-md shadow-lift border border-shoe-200">
+          {principales.map(link => (
+            <Link
+              key={link.to}
+              to={link.to}
+              aria-current={isActive(link) ? 'page' : undefined}
+              className={`flex flex-col items-center gap-1 py-2 rounded-2xl text-[11px] font-medium transition-colors ${
+                isActive(link) ? 'bg-shoe-cream text-shoe-900' : 'text-shoe-500'
+              }`}
+            >
+              <link.icon size={19} />
+              {link.label}
+            </Link>
+          ))}
+          <button
+            type="button"
+            onClick={() => setMore(v => !v)}
+            aria-expanded={more}
+            className={`flex flex-col items-center gap-1 py-2 rounded-2xl text-[11px] font-medium transition-colors ${
+              more || resto.some(isActive) ? 'bg-shoe-cream text-shoe-900' : 'text-shoe-500'
             }`}
           >
-            {link.label}
-          </Link>
-        ))}
+            <Settings size={19} />
+            Más
+          </button>
+        </div>
       </nav>
     </>
   );

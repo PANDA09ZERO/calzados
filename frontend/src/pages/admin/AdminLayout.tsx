@@ -11,7 +11,7 @@ const AdminLayout = () => {
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-shoe-50">
       <AdminSidebar />
-      <div className="flex-1 min-w-0 px-4 md:px-8 py-6 md:py-8">
+      <div className="flex-1 min-w-0 px-4 md:px-8 pt-6 pb-28 md:py-8">
         <header className="mb-6 md:mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm text-shoe-muted capitalize">{hoy}</p>

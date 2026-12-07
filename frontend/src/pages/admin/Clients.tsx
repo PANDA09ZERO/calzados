@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { clientService } from '../../services';
 import { User } from '../../types';
 import { formatPrice, formatDate } from '../../utils/helpers';
+import { PageHeader, StatGrid, StatTile, RecordGrid, RecordTile, Empty, searchInput } from '../../components/admin/bento';
+
+type ClienteAdmin = User & { compras?: number; totalGastado?: number; esFrecuente?: boolean };
 
 const Clients = () => {
-  const [clients, setClients] = useState<(User & { compras?: number; totalGastado?: number; esFrecuente?: boolean })[]>([]);
+  const [clients, setClients] = useState<ClienteAdmin[]>([]);
   const [loading, setLoading] = useState(true);
   const [busqueda, setBusqueda] = useState('');
   const [orden, setOrden] = useState('');
@@ -29,74 +32,72 @@ const Clients = () => {
     return () => clearTimeout(timer);
   }, [busqueda, orden]);
 
+  const frecuentes = clients.filter(c => c.esFrecuente).length;
+  const totalVendido = clients.reduce((acc, c) => acc + (c.totalGastado || 0), 0);
+
   return (
     <div>
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <div>
-          <h2 className="font-serif text-xl font-bold text-shoe-dark">Gestión de Clientes</h2>
-          <p className="text-sm text-shoe-muted">{clients.length} clientes registrados</p>
-        </div>
-        <div className="flex gap-3">
-          <input
-            type="text"
-            value={busqueda}
-            onChange={e => setBusqueda(e.target.value)}
-            placeholder="Buscar cliente..."
-            className="px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan"
-          />
-          <select value={orden} onChange={e => setOrden(e.target.value)} className="px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none">
-            <option value="">Ordenar</option>
-            <option value="compras">Por nº de compras</option>
-            <option value="gasto">Por total gastado</option>
-          </select>
-        </div>
-      </div>
+      <PageHeader
+        title="Clientes"
+        subtitle={`${clients.length} registrados`}
+        actions={
+          <>
+            <input
+              type="text"
+              value={busqueda}
+              onChange={e => setBusqueda(e.target.value)}
+              placeholder="Buscar cliente"
+              className={searchInput}
+            />
+            <select
+              value={orden}
+              onChange={e => setOrden(e.target.value)}
+              className="px-4 py-2 text-sm bg-white border border-shoe-200 rounded-full focus:outline-none"
+              aria-label="Ordenar"
+            >
+              <option value="">Orden</option>
+              <option value="compras">Más compras</option>
+              <option value="gasto">Mayor gasto</option>
+            </select>
+          </>
+        }
+      />
+
+      <StatGrid>
+        <StatTile label="Clientes" value={clients.length} dark />
+        <StatTile label="Frecuentes" value={frecuentes} />
+        <StatTile label="Total vendido" value={formatPrice(totalVendido)} />
+        <StatTile label="Activos" value={clients.filter(c => c.activo).length} />
+      </StatGrid>
 
       {loading ? (
-        <div className="text-center py-12 text-shoe-muted">Cargando...</div>
+        <p className="py-12 text-center text-sm text-shoe-muted">Cargando…</p>
       ) : (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">Cliente</th>
-                <th className="px-4 py-3">Contacto</th>
-                <th className="px-4 py-3">Compras</th>
-                <th className="px-4 py-3">Total gastado</th>
-                <th className="px-4 py-3">Registro</th>
-                <th className="px-4 py-3">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {clients.map(c => (
-                <tr key={c.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3">
-                    <p className="font-medium">{c.nombre} {c.apellido}</p>
-                    {c.esFrecuente && (
-                      <span className="text-xs bg-shoe-gold/20 text-shoe-gold px-2 py-0.5 rounded-full font-semibold mt-0.5 inline-block">
-                        Cliente frecuente
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3">
-                    <p>{c.email}</p>
-                    <p className="text-shoe-muted text-xs">{c.telefono || '-'}</p>
-                  </td>
-                  <td className="px-4 py-3">{c.compras || 0}</td>
-                  <td className="px-4 py-3 font-semibold text-shoe-brown">
-                    {formatPrice(c.totalGastado || 0)}
-                  </td>
-                  <td className="px-4 py-3 text-shoe-muted">{formatDate(c.createdAt || '')}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${c.activo ? 'bg-green-100 text-green-700' : 'bg-shoe-200 text-shoe-600'}`}>
-                      {c.activo ? 'Activo' : 'Inactivo'}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RecordGrid>
+          {clients.length === 0 && <Empty>No encontramos clientes con esa búsqueda.</Empty>}
+          {clients.map(c => (
+            <RecordTile
+              key={c.id}
+              title={`${c.nombre} ${c.apellido}`}
+              subtitle={c.email}
+              badge={
+                c.esFrecuente ? (
+                  <span className="badge bg-shoe-cream text-shoe-800">Frecuente</span>
+                ) : (
+                  <span className={`badge ${c.activo ? 'bg-green-50 text-green-800' : 'bg-shoe-100 text-shoe-600'}`}>
+                    {c.activo ? 'Activo' : 'Inactivo'}
+                  </span>
+                )
+              }
+              meta={[
+                { label: 'Compras', value: c.compras || 0 },
+                { label: 'Total gastado', value: formatPrice(c.totalGastado || 0) },
+                { label: 'Teléfono', value: c.telefono || '—' },
+                { label: 'Registro', value: formatDate(c.createdAt || '') }
+              ]}
+            />
+          ))}
+        </RecordGrid>
       )}
     </div>
   );

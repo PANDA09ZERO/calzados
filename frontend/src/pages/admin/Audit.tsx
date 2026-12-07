@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { auditService } from '../../services';
 import { AuditLog } from '../../types';
 import { formatDateTime } from '../../utils/helpers';
+import { PageHeader, RecordGrid, RecordTile, Empty, ghostButton } from '../../components/admin/bento';
 
 const Audit = () => {
   const [logs, setLogs] = useState<AuditLog[]>([]);
@@ -55,66 +56,58 @@ const Audit = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <div>
-          <h2 className="font-serif text-xl font-bold text-shoe-dark">Auditoría</h2>
-          <p className="text-sm text-shoe-muted">Historial de acciones administrativas</p>
-        </div>
-        <select value={filtroModulo} onChange={e => { setFiltroModulo(e.target.value); setPagina(1); }} className="px-4 py-2 text-sm border border-shoe-200 rounded-full">
-          <option value="">Todos los módulos</option>
-          {modulos.map(m => <option key={m} value={m}>{m}</option>)}
-        </select>
-      </div>
+      <PageHeader
+        title="Auditoría"
+        subtitle="Historial de acciones administrativas"
+        actions={
+          <select
+            value={filtroModulo}
+            onChange={e => { setFiltroModulo(e.target.value); setPagina(1); }}
+            className="px-4 py-2 text-sm bg-white border border-shoe-200 rounded-full focus:outline-none"
+            aria-label="Filtrar por módulo"
+          >
+            <option value="">Todos los módulos</option>
+            {modulos.map(m => <option key={m} value={m}>{m}</option>)}
+          </select>
+        }
+      />
 
       {loading ? (
-        <div className="text-center py-12 text-shoe-muted">Cargando...</div>
+        <p className="py-12 text-center text-sm text-shoe-muted">Cargando…</p>
       ) : (
         <>
-          <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                  <th className="px-4 py-3">Fecha</th>
-                  <th className="px-4 py-3">Usuario</th>
-                  <th className="px-4 py-3">Módulo</th>
-                  <th className="px-4 py-3">Acción</th>
-                  <th className="px-4 py-3">Elemento afectado</th>
-                </tr>
-              </thead>
-              <tbody>
-                {logs.map(l => (
-                  <tr key={l.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                    <td className="px-4 py-3 text-shoe-muted">{formatDateTime(l.fecha)}</td>
-                    <td className="px-4 py-3">
-                      {l.usuario ? `${l.usuario.nombre} ${l.usuario.apellido}` : 'Sistema'}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${moduloColors[l.modulo] || 'bg-shoe-100'}`}>
-                        {l.modulo}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">{l.accion}</td>
-                    <td className="px-4 py-3 text-shoe-muted">{l.elementoAfectado || '-'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <RecordGrid>
+            {logs.length === 0 && <Empty>No hay registros para este módulo.</Empty>}
+            {logs.map(l => (
+              <RecordTile
+                key={l.id}
+                title={l.accion}
+                subtitle={formatDateTime(l.fecha)}
+                badge={
+                  <span className={`badge ${moduloColors[l.modulo] || 'bg-shoe-100 text-shoe-700'}`}>{l.modulo}</span>
+                }
+                meta={[
+                  { label: 'Usuario', value: l.usuario ? `${l.usuario.nombre} ${l.usuario.apellido}` : 'Sistema' },
+                  { label: 'Elemento', value: l.elementoAfectado || '—' }
+                ]}
+              />
+            ))}
+          </RecordGrid>
 
           {totalPaginas > 1 && (
-            <div className="flex justify-center gap-4 mt-4">
+            <div className="flex justify-center items-center gap-3 mt-6">
               <button
                 onClick={() => setPagina(p => Math.max(1, p - 1))}
                 disabled={pagina === 1}
-                className="px-4 py-2 text-sm border border-shoe-tan text-shoe-brown rounded-full disabled:opacity-40"
+                className={`${ghostButton} disabled:opacity-40`}
               >
                 ← Anterior
               </button>
-              <span className="text-sm text-shoe-muted self-center">Página {pagina} de {totalPaginas}</span>
+              <span className="text-sm text-shoe-muted">Página {pagina} de {totalPaginas}</span>
               <button
                 onClick={() => setPagina(p => Math.min(totalPaginas, p + 1))}
                 disabled={pagina === totalPaginas}
-                className="px-4 py-2 text-sm border border-shoe-tan text-shoe-brown rounded-full disabled:opacity-40"
+                className={`${ghostButton} disabled:opacity-40`}
               >
                 Siguiente →
               </button>

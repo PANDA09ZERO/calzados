@@ -3,6 +3,7 @@ import { productService, categoryService, brandService } from '../../services';
 import { Product, Category, Brand } from '../../types';
 import { formatPrice } from '../../utils/helpers';
 import { X } from '../../components/common/icons';
+import { PageHeader, RecordGrid, RecordTile, Empty, searchInput, ghostButton, primaryButton } from '../../components/admin/bento';
 
 const emptyForm = {
   sku: '',
@@ -157,28 +158,26 @@ const Products = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <div>
-          <h2 className="font-serif text-xl font-bold text-shoe-dark">Gestión de Productos</h2>
-          <p className="text-sm text-shoe-muted">{productos.length} productos</p>
-        </div>
-        <div className="flex gap-3">
-          <input
-            type="text"
-            value={busqueda}
-            onChange={e => setBusqueda(e.target.value)}
-            placeholder="Buscar producto..."
-            className="px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan"
-          />
-          <button onClick={openCreate} className="px-5 py-2 bg-shoe-brown text-white rounded-full text-sm font-semibold hover:bg-shoe-tan transition">
-            + Nuevo producto
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        title="Productos"
+        subtitle={`${productos.length} en catálogo`}
+        actions={
+          <>
+            <input
+              type="text"
+              value={busqueda}
+              onChange={e => setBusqueda(e.target.value)}
+              placeholder="Buscar producto"
+              className={searchInput}
+            />
+            <button onClick={openCreate} className={primaryButton}>+ Nuevo producto</button>
+          </>
+        }
+      />
 
       {showForm ? (
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-shoe-tan/15 p-6 mb-6">
-          <h3 className="font-bold text-lg mb-4">{editing ? `Editar: ${editing.nombre}` : 'Nuevo producto'}</h3>
+        <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-shoe-200 p-5 md:p-6 mb-6">
+          <h3 className="font-serif text-lg text-shoe-900 mb-4">{editing ? `Editar: ${editing.nombre}` : 'Nuevo producto'}</h3>
 
           {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg p-3 mb-4">{error}</p>}
 
@@ -286,60 +285,49 @@ const Products = () => {
       ) : null}
 
       {loading ? (
-        <div className="text-center py-12 text-shoe-muted">Cargando...</div>
+        <p className="py-12 text-center text-sm text-shoe-muted">Cargando…</p>
       ) : (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">Producto</th>
-                <th className="px-4 py-3">SKU</th>
-                <th className="px-4 py-3">Categoría</th>
-                <th className="px-4 py-3">Marca</th>
-                <th className="px-4 py-3">Precio</th>
-                <th className="px-4 py-3">Stock</th>
-                <th className="px-4 py-3">Estado</th>
-                <th className="px-4 py-3 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map(p => (
-                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3 font-medium">{p.nombre}</td>
-                  <td className="px-4 py-3 text-shoe-muted">{p.sku}</td>
-                  <td className="px-4 py-3">{p.categoria?.nombre}</td>
-                  <td className="px-4 py-3">{p.marca?.nombre}</td>
-                  <td className="px-4 py-3">
-                    {p.precioPromocional ? (
-                      <>
-                        <span className="text-xs line-through text-shoe-muted">{formatPrice(Number(p.precio))}</span>{' '}
-                        <span className="font-semibold text-shoe-brown">{formatPrice(Number(p.precioPromocional))}</span>
-                      </>
-                    ) : (
-                      <span className="font-semibold">{formatPrice(Number(p.precio))}</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className={p.totalStock === 0 ? 'text-red-600 font-semibold' : p.totalStock && p.totalStock < 5 ? 'text-orange-600 font-semibold' : ''}>
+        <RecordGrid>
+          {filtered.length === 0 && <Empty>No hay productos con esa búsqueda.</Empty>}
+          {filtered.map(p => (
+            <RecordTile
+              key={p.id}
+              title={p.nombre}
+              subtitle={`${p.sku} · ${p.marca?.nombre ?? ''}`}
+              badge={
+                <span className={`badge ${p.activo ? 'bg-green-50 text-green-800' : 'bg-shoe-100 text-shoe-600'}`}>
+                  {p.activo ? 'Activo' : 'Inactivo'}
+                </span>
+              }
+              meta={[
+                {
+                  label: 'Precio',
+                  value: p.precioPromocional
+                    ? `${formatPrice(Number(p.precioPromocional))}`
+                    : formatPrice(Number(p.precio))
+                },
+                {
+                  label: 'Stock',
+                  value: (
+                    <span className={p.totalStock === 0 ? 'text-red-700' : p.totalStock && p.totalStock < 5 ? 'text-orange-700' : ''}>
                       {p.totalStock}
                     </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${p.activo ? 'bg-green-100 text-green-700' : 'bg-shoe-200 text-shoe-600'}`}>
-                      {p.activo ? 'Activo' : 'Inactivo'}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap">
-                    <button onClick={() => openEdit(p)} className="text-shoe-brown hover:underline mr-3">Editar</button>
-                    <button onClick={() => toggleActive(p.id)} className={p.activo ? 'text-red-500 hover:underline' : 'text-green-600 hover:underline'}>
-                      {p.activo ? 'Desactivar' : 'Activar'}
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  )
+                },
+                { label: 'Categoría', value: p.categoria?.nombre ?? '—' },
+                { label: 'Marca', value: p.marca?.nombre ?? '—' }
+              ]}
+              actions={
+                <>
+                  <button onClick={() => openEdit(p)} className={ghostButton}>Editar</button>
+                  <button onClick={() => toggleActive(p.id)} className={ghostButton}>
+                    {p.activo ? 'Desactivar' : 'Activar'}
+                  </button>
+                </>
+              }
+            />
+          ))}
+        </RecordGrid>
       )}
     </div>
   );

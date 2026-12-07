@@ -155,26 +155,20 @@ const Dashboard = () => {
         {(data.masVendidos || []).length === 0 ? (
           <p className="text-sm text-shoe-muted">Sin datos de ventas.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[320px]">
-              <thead>
-                <tr className="text-left text-shoe-muted border-b border-shoe-200">
-                  <th className="py-2.5 font-medium">Producto</th>
-                  <th className="py-2.5 font-medium">Unidades</th>
-                  <th className="py-2.5 font-medium text-right">Ingreso</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.masVendidos.slice(0, 5).map(p => (
-                  <tr key={p.id} className="border-b border-shoe-100 last:border-0">
-                    <td className="py-3 text-shoe-900">{p.nombre}</td>
-                    <td className="py-3 text-shoe-700">{p.total_vendido}</td>
-                    <td className="py-3 text-right font-semibold text-shoe-900">{formatPrice(Number(p.ingreso))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ol className="space-y-2.5">
+            {data.masVendidos.slice(0, 5).map((p, i) => (
+              <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-shoe-50 border border-shoe-200 p-3">
+                <span className="w-8 h-8 shrink-0 rounded-full bg-shoe-cream flex items-center justify-center text-sm font-semibold text-shoe-brown">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-shoe-900 truncate">{p.nombre}</p>
+                  <p className="text-xs text-shoe-muted">{p.total_vendido} unidades</p>
+                </div>
+                <p className="font-semibold text-shoe-900 whitespace-nowrap">{formatPrice(Number(p.ingreso))}</p>
+              </li>
+            ))}
+          </ol>
         )}
       </section>
     </div>

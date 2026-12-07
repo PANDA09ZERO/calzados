@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { userService } from '../../services';
 import { User, Role } from '../../types';
 import { formatDate } from '../../utils/helpers';
+import { PageHeader, RecordGrid, RecordTile, ghostButton, primaryButton } from '../../components/admin/bento';
 
 const emptyForm = {
   nombre: '',
@@ -102,19 +103,15 @@ const Users = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="font-serif text-xl font-bold text-shoe-dark">Gestión de Usuarios</h2>
-          <p className="text-sm text-shoe-muted">{users.length} usuarios</p>
-        </div>
-        <button onClick={openCreate} className="px-5 py-2 bg-shoe-brown text-white rounded-full text-sm font-semibold hover:bg-shoe-tan transition">
-          + Nuevo usuario
-        </button>
-      </div>
+      <PageHeader
+        title="Usuarios"
+        subtitle={`${users.length} en el sistema`}
+        actions={<button onClick={openCreate} className={primaryButton}>+ Nuevo usuario</button>}
+      />
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-shoe-tan/15 p-6 mb-6">
-          <h3 className="font-bold text-lg mb-4">{editing ? `Editar: ${editing.email}` : 'Nuevo usuario'}</h3>
+        <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-shoe-200 p-5 md:p-6 mb-6">
+          <h3 className="font-serif text-lg text-shoe-900 mb-4">{editing ? `Editar: ${editing.email}` : 'Nuevo usuario'}</h3>
 
           {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg p-3 mb-4">{error}</p>}
 
@@ -164,48 +161,33 @@ const Users = () => {
       {loading ? (
         <div className="text-center py-12 text-shoe-muted">Cargando...</div>
       ) : (
-        <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-shoe-muted bg-shoe-cream/60">
-                <th className="px-4 py-3">Usuario</th>
-                <th className="px-4 py-3">Contacto</th>
-                <th className="px-4 py-3">Rol</th>
-                <th className="px-4 py-3">Registro</th>
-                <th className="px-4 py-3">Estado</th>
-                <th className="px-4 py-3 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map(u => (
-                <tr key={u.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
-                  <td className="px-4 py-3 font-medium">{u.nombre} {u.apellido}</td>
-                  <td className="px-4 py-3">
-                    <p>{u.email}</p>
-                    <p className="text-xs text-shoe-muted">{u.telefono || '-'}</p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${roleColor[u.rol?.nombre || ''] || 'bg-shoe-100'}`}>
-                      {u.rol?.nombre}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-shoe-muted">{formatDate(u.createdAt || '')}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${u.activo ? 'bg-green-100 text-green-700' : 'bg-shoe-200 text-shoe-600'}`}>
-                      {u.activo ? 'Activo' : 'Inactivo'}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap">
-                    <button onClick={() => openEdit(u)} className="text-shoe-brown hover:underline mr-3">Editar</button>
-                    <button onClick={() => toggleActive(u.id)} className={u.activo ? 'text-red-500 hover:underline' : 'text-green-600 hover:underline'}>
-                      {u.activo ? 'Desactivar' : 'Activar'}
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RecordGrid>
+          {users.map(u => (
+            <RecordTile
+              key={u.id}
+              title={`${u.nombre} ${u.apellido}`}
+              subtitle={u.email}
+              badge={
+                <span className={`badge ${u.activo ? 'bg-green-50 text-green-800' : 'bg-shoe-100 text-shoe-600'}`}>
+                  {u.activo ? 'Activo' : 'Inactivo'}
+                </span>
+              }
+              meta={[
+                { label: 'Rol', value: <span className={`badge ${roleColor[u.rol?.nombre || ''] || 'bg-shoe-100 text-shoe-700'}`}>{u.rol?.nombre ?? '—'}</span> },
+                { label: 'Teléfono', value: u.telefono || '—' },
+                { label: 'Registro', value: formatDate(u.createdAt || '') }
+              ]}
+              actions={
+                <>
+                  <button onClick={() => openEdit(u)} className={ghostButton}>Editar</button>
+                  <button onClick={() => toggleActive(u.id)} className={ghostButton}>
+                    {u.activo ? 'Desactivar' : 'Activar'}
+                  </button>
+                </>
+              }
+            />
+          ))}
+        </RecordGrid>
       )}
     </div>
   );
