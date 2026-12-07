@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Product } from '../../types';
 import { formatPrice } from '../../utils/helpers';
-import { Sneaker, Star, ShoppingCart } from '../common/icons';
+import { Sneaker, ShoppingCart } from '../common/icons';
 
 const ProductCard = ({ product, onQuickAdd }: {
   product: Product;
@@ -20,9 +20,9 @@ const ProductCard = ({ product, onQuickAdd }: {
   return (
     <Link
       to={`/producto/${product.id}`}
-      className="group card overflow-hidden hover:-translate-y-1.5 animate-fade-up"
+      className="group card overflow-hidden"
     >
-      <div className="relative h-44 sm:h-52 bg-gradient-to-br from-shoe-100 to-shoe-200 flex items-center justify-center overflow-hidden">
+      <div className="relative h-44 sm:h-52 bg-shoe-100 flex items-center justify-center overflow-hidden">
         {product.imagenPrincipal ? (
           <img
             src={product.imagenPrincipal}
@@ -34,7 +34,7 @@ const ProductCard = ({ product, onQuickAdd }: {
         )}
 
         {hasDiscount && descuentoPct > 0 && (
-          <span className="absolute top-3 left-3 bg-shoe-gold text-shoe-900 text-xs font-bold px-3 py-1 rounded-full shadow-md animate-fade-in">
+          <span className="absolute top-3 left-3 bg-shoe-gold text-shoe-900 text-xs font-semibold px-3 py-1 rounded-full">
             -{descuentoPct}%
           </span>
         )}
@@ -63,14 +63,9 @@ const ProductCard = ({ product, onQuickAdd }: {
 
       <div className="p-5">
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-semibold tracking-wider uppercase text-shoe-tan">
+          <p className="text-xs font-medium text-shoe-brown">
             {product.marca?.nombre || 'Nuestra tienda'}
           </p>
-          <div className="flex items-center gap-0.5" aria-label="4.5 de 5 estrellas">
-            {[0, 1, 2, 3, 4].map(i => (
-              <Star key={i} size={13} fill="currentColor" className={i < 4 ? 'text-shoe-gold' : 'text-shoe-300'} />
-            ))}
-          </div>
         </div>
 
         <h4 className="mt-1.5 font-bold text-shoe-900 leading-snug group-hover:text-shoe-brown transition line-clamp-2">
@@ -89,7 +84,7 @@ const ProductCard = ({ product, onQuickAdd }: {
             <p className="text-xl font-bold text-shoe-800">{formatPrice(precioFinal)}</p>
           </div>
           {!stockAgotado && product.totalStock && product.totalStock < 5 && (
-            <span className="badge bg-orange-100 text-orange-700">Últimas</span>
+            <span className="badge bg-red-50 text-red-800">Últimas unidades</span>
           )}
           {!stockAgotado && (!product.totalStock || product.totalStock >= 5) && (
             <span className="badge bg-shoe-cream text-shoe-600">{product.totalStock} en stock</span>

@@ -51,7 +51,7 @@ const Config = () => {
     }
   };
 
-  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
+  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
 
   return (
     <div>
@@ -64,7 +64,7 @@ const Config = () => {
           <div className="space-y-4">
             {fields.map(field => (
               <div key={field.key}>
-                <label className="text-sm font-medium text-gray-700">{field.label}</label>
+                <label className="text-sm font-medium text-shoe-700">{field.label}</label>
                 {field.type === 'textarea' ? (
                   <textarea
                     value={config[field.key] || ''}

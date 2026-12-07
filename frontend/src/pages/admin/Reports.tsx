@@ -94,8 +94,8 @@ const Reports = () => {
               <div>
                 <p className="text-sm text-shoe-muted">Rango de fechas</p>
                 <div className="flex gap-2 mt-2">
-                  <input type="date" value={desde} onChange={e => setDesde(e.target.value)} className="px-3 py-2 text-sm border border-gray-200 rounded-lg" />
-                  <input type="date" value={hasta} onChange={e => setHasta(e.target.value)} className="px-3 py-2 text-sm border border-gray-200 rounded-lg" />
+                  <input type="date" value={desde} onChange={e => setDesde(e.target.value)} className="px-3 py-2 text-sm border border-shoe-200 rounded-lg" />
+                  <input type="date" value={hasta} onChange={e => setHasta(e.target.value)} className="px-3 py-2 text-sm border border-shoe-200 rounded-lg" />
                   <button onClick={applyDateFilter} className="px-4 py-2 text-sm bg-shoe-brown text-white rounded-lg hover:bg-shoe-tan">Filtrar</button>
                 </div>
               </div>
@@ -179,7 +179,7 @@ const Reports = () => {
             </thead>
             <tbody>
               {inventario.map(p => (
-                <tr key={p.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3 font-medium">{p.nombre} <span className="text-xs text-shoe-muted">({p.sku})</span></td>
                   <td className="px-4 py-3">{p.categoria}</td>
                   <td className="px-4 py-3">{p.marca}</td>
@@ -213,7 +213,7 @@ const Reports = () => {
             </thead>
             <tbody>
               {masVendidos.map((p, i) => (
-                <tr key={p.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3">{i + 1}</td>
                   <td className="px-4 py-3 font-medium">{p.nombre}</td>
                   <td className="px-4 py-3">{p.marca}</td>

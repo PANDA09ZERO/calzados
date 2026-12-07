@@ -151,8 +151,8 @@ const Products = () => {
     !busqueda || p.nombre.toLowerCase().includes(busqueda.toLowerCase()) || p.sku.toLowerCase().includes(busqueda.toLowerCase())
   );
 
-  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
-  const labelClass = "text-sm font-medium text-gray-700";
+  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
+  const labelClass = "text-sm font-medium text-shoe-700";
   const checkboxClass = "w-4 h-4 accent-shoe-brown";
 
   return (
@@ -168,7 +168,7 @@ const Products = () => {
             value={busqueda}
             onChange={e => setBusqueda(e.target.value)}
             placeholder="Buscar producto..."
-            className="px-4 py-2 text-sm border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan"
+            className="px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan"
           />
           <button onClick={openCreate} className="px-5 py-2 bg-shoe-brown text-white rounded-full text-sm font-semibold hover:bg-shoe-tan transition">
             + Nuevo producto
@@ -250,13 +250,13 @@ const Products = () => {
                     placeholder="Talla"
                     value={v.talla}
                     onChange={e => handleVariantChange(i, 'talla', e.target.value)}
-                    className="px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                    className="px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                   />
                   <input
                     placeholder="Color"
                     value={v.color}
                     onChange={e => handleVariantChange(i, 'color', e.target.value)}
-                    className="px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                    className="px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                   />
                   <input
                     type="number"
@@ -264,7 +264,7 @@ const Products = () => {
                     min="0"
                     value={v.stock}
                     onChange={e => handleVariantChange(i, 'stock', parseInt(e.target.value) || 0)}
-                    className="px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                    className="px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                   />
                   <button type="button" onClick={() => removeVariant(i)} className="text-red-400 hover:text-red-600 p-2" aria-label="Quitar variante">
                     <X size={16} />
@@ -278,7 +278,7 @@ const Products = () => {
             <button type="submit" disabled={saving} className="px-6 py-2.5 bg-shoe-brown text-white rounded-full font-semibold hover:bg-shoe-tan transition disabled:opacity-50">
               {saving ? 'Guardando...' : 'Guardar producto'}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-50 transition">
+            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 border border-shoe-300 text-shoe-600 rounded-full hover:bg-shoe-50 transition">
               Cancelar
             </button>
           </div>
@@ -304,7 +304,7 @@ const Products = () => {
             </thead>
             <tbody>
               {filtered.map(p => (
-                <tr key={p.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3 font-medium">{p.nombre}</td>
                   <td className="px-4 py-3 text-shoe-muted">{p.sku}</td>
                   <td className="px-4 py-3">{p.categoria?.nombre}</td>
@@ -325,7 +325,7 @@ const Products = () => {
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${p.activo ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'}`}>
+                    <span className={`px-2 py-0.5 text-xs rounded-full ${p.activo ? 'bg-green-100 text-green-700' : 'bg-shoe-200 text-shoe-600'}`}>
                       {p.activo ? 'Activo' : 'Inactivo'}
                     </span>
                   </td>

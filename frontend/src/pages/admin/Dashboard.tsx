@@ -7,12 +7,12 @@ import {
 } from '../../components/common/icons';
 
 const statusCards = [
-  { key: 'total_pedidos', label: 'Total pedidos', color: 'bg-slate-100 text-slate-700', icon: ClipboardList },
-  { key: 'pendientes', label: 'Pendientes', color: 'bg-yellow-100 text-yellow-700', icon: Clock },
-  { key: 'confirmados', label: 'Confirmados', color: 'bg-blue-100 text-blue-700', icon: CheckCircle2 },
-  { key: 'preparados', label: 'Preparando', color: 'bg-purple-100 text-purple-700', icon: Package },
-  { key: 'entregados', label: 'Entregados', color: 'bg-green-100 text-green-700', icon: Truck },
-  { key: 'cancelados', label: 'Cancelados', color: 'bg-red-100 text-red-700', icon: Ban }
+  { key: 'total_pedidos', label: 'Total', tone: 'bg-shoe-100 text-shoe-700', icon: ClipboardList },
+  { key: 'pendientes', label: 'Pendientes', tone: 'bg-amber-50 text-amber-800', icon: Clock },
+  { key: 'confirmados', label: 'Confirmados', tone: 'bg-shoe-100 text-shoe-700', icon: CheckCircle2 },
+  { key: 'preparados', label: 'Preparando', tone: 'bg-shoe-100 text-shoe-700', icon: Package },
+  { key: 'entregados', label: 'Entregados', tone: 'bg-green-50 text-green-800', icon: Truck },
+  { key: 'cancelados', label: 'Cancelados', tone: 'bg-red-50 text-red-800', icon: Ban }
 ];
 
 const Dashboard = () => {
@@ -35,9 +35,9 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {[...Array(6)].map((_, i) => (
-          <div key={i} className="tile h-28 animate-pulse bg-shoe-100/60" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        {[...Array(8)].map((_, i) => (
+          <div key={i} className="tile h-28 animate-pulse bg-shoe-100" />
         ))}
       </div>
     );
@@ -49,63 +49,73 @@ const Dashboard = () => {
 
   const maxVentas = Math.max(...(data.ventas7dias || []).map(d => Number(d.ventas)), 1);
 
-  const kpiProductos = [
-    { label: 'Total', value: data.productos.total_productos || 0, icon: Package, color: 'from-shoe-dark to-shoe-brown', text: 'text-white' },
-    { label: 'Disponibles', value: data.productos.disponibles || 0, icon: CheckCircle2, color: 'from-emerald-500 to-emerald-600', text: 'text-white' },
-    { label: 'Stock bajo', value: data.productos.stock_bajo || 0, icon: AlertTriangle, color: 'from-orange-400 to-orange-500', text: 'text-white' },
-    { label: 'Agotados', value: data.productos.agotados || 0, icon: Ban, color: 'from-red-500 to-red-600', text: 'text-white' }
-  ];
-
   return (
-    <div className="space-y-7">
-      {/* KPI PRODUCTOS */}
-      <section>
-        <h2 className="text-sm font-bold text-shoe-muted uppercase tracking-wider mb-4">Productos</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {kpiProductos.map(card => (
-            <div key={card.label} className={`card relative overflow-hidden p-5 bg-gradient-to-br ${card.color} hover:-translate-y-1`}>
-              <span className="absolute -right-4 -bottom-4 opacity-15 text-white">
-                <card.icon size={72} />
-              </span>
-              <p className={`text-xs font-medium ${card.text}/80`}>{card.label}</p>
-              <p className={`text-3xl font-bold mt-1 ${card.text}`}>{card.value}</p>
+    <div className="space-y-4 md:space-y-6">
+      {/* Bento superior: ventas destacadas + inventario */}
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div className="col-span-2 rounded-3xl bg-shoe-dark text-white p-6 md:p-7 flex flex-col justify-between min-h-[170px]">
+          <div className="flex items-center gap-2 text-white/70 text-sm">
+            <Wallet size={16} /> Ventas de hoy
+          </div>
+          <p className="mt-6 font-serif text-4xl md:text-5xl font-semibold">
+            {formatPrice(Number(data.ventasHoy) || 0)}
+          </p>
+        </div>
+
+        <div className="tile p-5 flex flex-col justify-between">
+          <Calendar size={18} className="text-shoe-brown" />
+          <div className="mt-4">
+            <p className="text-xs text-shoe-muted">Ventas del mes</p>
+            <p className="mt-1 text-xl md:text-2xl font-semibold text-shoe-900">{formatPrice(Number(data.ventasMes) || 0)}</p>
+          </div>
+        </div>
+
+        <div className="tile p-5 flex flex-col justify-between">
+          <Package size={18} className="text-shoe-brown" />
+          <div className="mt-4">
+            <p className="text-xs text-shoe-muted">Productos</p>
+            <p className="mt-1 text-xl md:text-2xl font-semibold text-shoe-900">{data.productos.total_productos || 0}</p>
+            <p className="text-xs text-shoe-muted mt-0.5">{data.productos.disponibles || 0} disponibles</p>
+          </div>
+        </div>
+
+        <div className="tile p-5">
+          <AlertTriangle size={18} className="text-amber-700" />
+          <p className="mt-4 text-xs text-shoe-muted">Stock bajo</p>
+          <p className="mt-1 text-2xl font-semibold text-shoe-900">{data.productos.stock_bajo || 0}</p>
+        </div>
+
+        <div className="tile p-5">
+          <Ban size={18} className="text-shoe-muted" />
+          <p className="mt-4 text-xs text-shoe-muted">Agotados</p>
+          <p className="mt-1 text-2xl font-semibold text-shoe-900">{data.productos.agotados || 0}</p>
+        </div>
+      </section>
+
+      {/* Pedidos por estado */}
+      <section className="tile p-5 md:p-6">
+        <h2 className="font-serif text-lg font-semibold text-shoe-900 mb-4">Pedidos por estado</h2>
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-2.5 md:gap-3">
+          {statusCards.map(card => (
+            <div key={card.key} className={`rounded-2xl p-4 ${card.tone}`}>
+              <card.icon size={18} />
+              <p className="mt-3 text-2xl font-semibold">{data.pedidos[card.key as keyof typeof data.pedidos] || 0}</p>
+              <p className="text-xs mt-0.5 opacity-80">{card.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* VENTAS */}
-      <section>
-        <h2 className="text-sm font-bold text-shoe-muted uppercase tracking-wider mb-4">Ventas</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="card p-6 flex items-center gap-4 hover:-translate-y-1">
-            <span className="w-12 h-12 rounded-2xl bg-shoe-cream flex items-center justify-center text-shoe-brown">
-              <Wallet size={22} />
-            </span>
-            <div>
-              <p className="text-xs text-shoe-muted">Ventas de hoy</p>
-              <p className="text-2xl font-bold text-shoe-800 mt-1">{formatPrice(Number(data.ventasHoy) || 0)}</p>
-            </div>
-          </div>
-          <div className="card p-6 flex items-center gap-4 hover:-translate-y-1">
-            <span className="w-12 h-12 rounded-2xl bg-shoe-cream flex items-center justify-center text-shoe-brown">
-              <Calendar size={22} />
-            </span>
-            <div>
-              <p className="text-xs text-shoe-muted">Ventas del mes</p>
-              <p className="text-2xl font-bold text-shoe-800 mt-1">{formatPrice(Number(data.ventasMes) || 0)}</p>
-            </div>
-          </div>
-        </div>
-
+      {/* Gráfico y listas */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-4">
         {data.ventas7dias && data.ventas7dias.length > 0 && (
-          <div className="card p-6 mt-4 hover:-translate-y-0">
-            <h3 className="font-bold text-shoe-900 mb-4">Ventas últimos 7 días</h3>
-            <div className="flex items-end gap-2 h-40">
+          <div className="tile p-5 md:p-6 lg:col-span-2">
+            <h2 className="font-serif text-lg font-semibold text-shoe-900 mb-5">Últimos 7 días</h2>
+            <div className="flex items-end gap-2 h-44">
               {data.ventas7dias.map((d, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center gap-1.5 group">
+                <div key={i} className="flex-1 flex flex-col items-center gap-2">
                   <div
-                    className="w-full bg-gradient-to-t from-shoe-brown to-shoe-tan rounded-t-xl transition-all duration-300 group-hover:from-shoe-gold group-hover:to-shoe-tan"
+                    className="w-full bg-shoe-brown/80 rounded-t-lg"
                     style={{ height: `${Math.max(4, (Number(d.ventas) / maxVentas) * 100)}%` }}
                     title={formatPrice(Number(d.ventas))}
                   />
@@ -115,80 +125,57 @@ const Dashboard = () => {
             </div>
           </div>
         )}
-      </section>
 
-      {/* ESTADO DE PEDIDOS */}
-      <section>
-        <h2 className="text-sm font-bold text-shoe-muted uppercase tracking-wider mb-4">Pedidos</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {statusCards.map(card => (
-            <div key={card.key} className="card p-4 flex flex-col items-center text-center hover:-translate-y-1">
-              <card.icon size={22} className="text-shoe-muted" />
-              <p className={`badge mt-3 ${card.color}`}>{card.label}</p>
-              <p className="text-3xl font-bold mt-1">{data.pedidos[card.key as keyof typeof data.pedidos] || 0}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* MÁS VENDIDOS Y PROMOCIONES */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="card p-6">
-          <h3 className="font-bold text-shoe-900 mb-4 flex items-center gap-2">
-            <Trophy size={18} className="text-shoe-gold" /> Más vendidos
-          </h3>
-          {(data.masVendidos || []).length === 0 ? (
-            <p className="text-sm text-shoe-muted">Sin datos de ventas.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm min-w-[320px]">
-                <thead>
-                  <tr className="text-left text-shoe-muted border-b border-shoe-100">
-                    <th className="py-2.5">Producto</th>
-                    <th className="py-2.5">Unidades</th>
-                    <th className="py-2.5 text-right">Ingreso</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.masVendidos.slice(0, 5).map((p, i) => (
-                    <tr key={p.id} className="border-b border-shoe-100/70 hover:bg-shoe-50 transition">
-                      <td className="py-2.5 flex items-center gap-2">
-                        <span className={`w-6 h-6 rounded-lg text-center text-xs font-bold flex items-center justify-center ${
-                          i === 0 ? 'bg-shoe-gold text-shoe-900' : 'bg-shoe-100 text-shoe-muted'
-                        }`}>
-                          {i + 1}
-                        </span>
-                        {p.nombre}
-                      </td>
-                      <td className="py-2.5 font-semibold">{p.total_vendido}</td>
-                      <td className="py-2.5 text-right font-bold text-shoe-800">{formatPrice(Number(p.ingreso))}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-
-        <div className="card p-6">
-          <h3 className="font-bold text-shoe-900 mb-4 flex items-center gap-2">
-            <Tag size={18} className="text-shoe-tan" /> Promociones activas
-          </h3>
+        <div className="tile p-5 md:p-6">
+          <h2 className="font-serif text-lg font-semibold text-shoe-900 mb-4 flex items-center gap-2">
+            <Tag size={16} className="text-shoe-tan" /> Promociones activas
+          </h2>
           {(data.promocionesActivas || []).length === 0 ? (
             <p className="text-sm text-shoe-muted">No hay promociones activas.</p>
           ) : (
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {data.promocionesActivas.map(p => (
-                <li key={p.id} className="flex items-center justify-between bg-shoe-50 border border-shoe-100 rounded-xl p-3.5 hover:bg-shoe-100 transition">
-                  <span className="text-sm font-medium text-shoe-900">{p.nombre}</span>
-                  <span className="badge bg-shoe-gold text-shoe-900">
-                    {p.tipoDescuento === 'porcentaje' ? `${p.valorDescuento}% OFF` : `S/ ${p.valorDescuento} OFF`}
+                <li key={p.id} className="flex items-center justify-between rounded-xl bg-shoe-50 border border-shoe-200 p-3">
+                  <span className="text-sm text-shoe-900">{p.nombre}</span>
+                  <span className="badge bg-shoe-cream text-shoe-800">
+                    {p.tipoDescuento === 'porcentaje' ? `${p.valorDescuento}%` : `S/ ${p.valorDescuento}`}
                   </span>
                 </li>
               ))}
             </ul>
           )}
         </div>
+      </section>
+
+      {/* Más vendidos */}
+      <section className="tile p-5 md:p-6">
+        <h2 className="font-serif text-lg font-semibold text-shoe-900 mb-4 flex items-center gap-2">
+          <Trophy size={16} className="text-shoe-tan" /> Más vendidos
+        </h2>
+        {(data.masVendidos || []).length === 0 ? (
+          <p className="text-sm text-shoe-muted">Sin datos de ventas.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm min-w-[320px]">
+              <thead>
+                <tr className="text-left text-shoe-muted border-b border-shoe-200">
+                  <th className="py-2.5 font-medium">Producto</th>
+                  <th className="py-2.5 font-medium">Unidades</th>
+                  <th className="py-2.5 font-medium text-right">Ingreso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.masVendidos.slice(0, 5).map(p => (
+                  <tr key={p.id} className="border-b border-shoe-100 last:border-0">
+                    <td className="py-3 text-shoe-900">{p.nombre}</td>
+                    <td className="py-3 text-shoe-700">{p.total_vendido}</td>
+                    <td className="py-3 text-right font-semibold text-shoe-900">{formatPrice(Number(p.ingreso))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </div>
   );

@@ -3,160 +3,100 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0b1220;
-  --brand: #4338ca;
-  --brand-light: #6366f1;
-  --soft: #eef2ff;
-  --amber: #f59e0b;
-  --muted: #64748b;
+  --ink: #2B2A28;
+  --paper: #FBFAF8;
+  --leather: #6F5646;
+  --line: #E6E0D7;
+  --muted: #7A726A;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
-  scroll-behavior: smooth;
+  font-family: 'Figtree', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .brand-font {
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: var(--brand);
+  background: var(--leather);
   color: #fff;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 999px;
-  border: 2px solid #f1f5f9;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-light);
-}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F4F1EC; }
+::-webkit-scrollbar-thumb { background: #D3CBBF; border-radius: 999px; border: 2px solid #F4F1EC; }
+::-webkit-scrollbar-thumb:hover { background: #A39A8E; }
 
 @layer components {
   .input {
     @apply w-full px-4 py-2.5 text-sm bg-white border border-shoe-200 rounded-xl
-      focus:outline-none focus:ring-2 focus:ring-shoe-tan focus:border-shoe-tan
+      focus:outline-none focus:ring-2 focus:ring-shoe-tan/40 focus:border-shoe-tan
       placeholder:text-shoe-400 transition-shadow;
   }
 
   .label {
-    @apply block text-sm font-medium text-shoe-800 mb-1;
-  }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold
-      rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none;
+    @apply block text-sm font-medium text-shoe-700 mb-1;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold
-      rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none
-      bg-shoe-brown text-white hover:bg-shoe-tan hover:shadow-lg hover:-translate-y-0.5 shadow-md;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold
+      rounded-full transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none
+      bg-shoe-brown text-white hover:bg-shoe-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shoe-tan;
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold
-      rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none
-      bg-shoe-gold text-shoe-900 hover:bg-amber-400 hover:shadow-lg hover:-translate-y-0.5 shadow-md;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold
+      rounded-full transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none
+      bg-shoe-gold text-shoe-900 hover:bg-[#cdb490] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-shoe-gold;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold
-      rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none
-      border-2 border-shoe-200 text-shoe-800 hover:border-shoe-tan hover:bg-shoe-cream;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold
+      rounded-full transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none
+      border border-shoe-300 text-shoe-800 bg-white hover:bg-shoe-100;
   }
 
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold
-      rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none
-      bg-shoe-dark text-white hover:bg-shoe-800 hover:-translate-y-0.5 shadow-md;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold
+      rounded-full transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none
+      bg-shoe-dark text-white hover:bg-shoe-800;
   }
 
   .btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold
-      rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none
-      bg-[#25D366] text-white hover:bg-[#1eb958] hover:shadow-lg hover:-translate-y-0.5 shadow-md;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold
+      rounded-full transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none
+      bg-[#2F7D55] text-white hover:bg-[#276a47];
   }
 
   .card {
-    @apply bg-white rounded-3xl border border-shoe-200/70 shadow-soft transition-all duration-300
-      hover:shadow-[0_24px_48px_-16px_rgba(11,18,32,0.18)] hover:-translate-y-0.5;
+    @apply bg-white rounded-3xl border border-shoe-200 shadow-soft;
   }
 
   .tile {
-    @apply rounded-3xl border border-shoe-200/70 bg-white shadow-soft transition-all duration-300;
+    @apply rounded-3xl border border-shoe-200 bg-white shadow-soft;
   }
 
   .badge {
-    @apply inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full;
-  }
-
-  .eyes {
-    @apply tracking-widest uppercase;
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium rounded-full;
   }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Una sola entrada suave al cargar la página; se apaga con "reducir movimiento" */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+.animate-rise { animation: rise 0.5s ease-out both; }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(3deg); }
-  50% { transform: translateY(-10px) rotate(3deg); }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes pop {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.6s ease-out both;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out both;
-}
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-pop {
-  animation: pop 0.25s ease-out both;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -91,13 +91,13 @@ const Users = () => {
     await load();
   };
 
-  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
+  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
 
   const roleColor: Record<string, string> = {
     administrador: 'bg-red-100 text-red-700',
-    vendedor: 'bg-blue-100 text-blue-700',
-    almacenero: 'bg-purple-100 text-purple-700',
-    cliente: 'bg-gray-100 text-gray-700'
+    vendedor: 'bg-shoe-100 text-shoe-brown',
+    almacenero: 'bg-shoe-100 text-shoe-brown',
+    cliente: 'bg-shoe-100 text-shoe-700'
   };
 
   return (
@@ -120,29 +120,29 @@ const Users = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium text-gray-700">Nombre *</label>
+              <label className="text-sm font-medium text-shoe-700">Nombre *</label>
               <input value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Apellido *</label>
+              <label className="text-sm font-medium text-shoe-700">Apellido *</label>
               <input value={form.apellido} onChange={e => setForm({ ...form, apellido: e.target.value })} required className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Email *</label>
+              <label className="text-sm font-medium text-shoe-700">Email *</label>
               <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-shoe-700">
                 Contraseña {editing ? '(vacío = no cambiar)' : '*'}
               </label>
               <input type="password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required={!editing} className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Teléfono</label>
+              <label className="text-sm font-medium text-shoe-700">Teléfono</label>
               <input value={form.telefono} onChange={e => setForm({ ...form, telefono: e.target.value })} className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Rol *</label>
+              <label className="text-sm font-medium text-shoe-700">Rol *</label>
               <select value={form.rolId} onChange={e => setForm({ ...form, rolId: e.target.value })} required className={inputClass}>
                 <option value="">Seleccionar</option>
                 {roles.map(r => <option key={r.id} value={r.id}>{r.nombre}</option>)}
@@ -154,7 +154,7 @@ const Users = () => {
             <button type="submit" disabled={saving} className="px-6 py-2.5 bg-shoe-brown text-white rounded-full font-semibold hover:bg-shoe-tan transition disabled:opacity-50">
               {saving ? 'Guardando...' : 'Guardar'}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-50">
+            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 border border-shoe-300 text-shoe-600 rounded-full hover:bg-shoe-50">
               Cancelar
             </button>
           </div>
@@ -178,20 +178,20 @@ const Users = () => {
             </thead>
             <tbody>
               {users.map(u => (
-                <tr key={u.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={u.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3 font-medium">{u.nombre} {u.apellido}</td>
                   <td className="px-4 py-3">
                     <p>{u.email}</p>
                     <p className="text-xs text-shoe-muted">{u.telefono || '-'}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${roleColor[u.rol?.nombre || ''] || 'bg-gray-100'}`}>
+                    <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${roleColor[u.rol?.nombre || ''] || 'bg-shoe-100'}`}>
                       {u.rol?.nombre}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-shoe-muted">{formatDate(u.createdAt || '')}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${u.activo ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'}`}>
+                    <span className={`px-2 py-0.5 text-xs rounded-full ${u.activo ? 'bg-green-100 text-green-700' : 'bg-shoe-200 text-shoe-600'}`}>
                       {u.activo ? 'Activo' : 'Inactivo'}
                     </span>
                   </td>

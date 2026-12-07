@@ -39,9 +39,9 @@ export const orderStateLabels: Record<string, string> = {
 
 export const orderStateColors: Record<string, string> = {
   pendiente: 'bg-yellow-100 text-yellow-800',
-  confirmado: 'bg-blue-100 text-blue-800',
-  preparando: 'bg-purple-100 text-purple-800',
-  listo_entrega: 'bg-indigo-100 text-indigo-800',
+  confirmado: 'bg-shoe-100 text-shoe-800',
+  preparando: 'bg-shoe-100 text-shoe-800',
+  listo_entrega: 'bg-shoe-100 text-shoe-800',
   entregado: 'bg-green-100 text-green-800',
   cancelado: 'bg-red-100 text-red-800'
 };

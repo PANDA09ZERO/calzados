@@ -32,14 +32,14 @@ const InstallTile = () => {
   };
 
   return (
-    <div className="col-span-2 rounded-[1.75rem] bg-shoe-dark text-white p-5 md:p-6 flex items-center justify-between gap-4">
+    <div className="col-span-2 rounded-3xl bg-shoe-cream text-shoe-900 p-5 md:p-6 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3 min-w-0">
-        <span className="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-          <Store size={20} className="text-shoe-gold" />
+        <span className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shrink-0 text-shoe-brown">
+          <Store size={20} />
         </span>
         <div className="min-w-0">
-          <p className="font-bold text-sm">Tu tienda en el celular</p>
-          <p className="text-xs text-white/60 leading-relaxed">
+          <p className="font-semibold text-sm">Usa la tienda como app</p>
+          <p className="text-xs text-shoe-700 leading-relaxed">
             {evt
               ? 'Instálala y úsala sin internet.'
               : 'Android: menú ⋮ › Instalar app. iPhone: Compartir › Añadir a inicio.'}

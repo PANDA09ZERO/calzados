@@ -85,14 +85,13 @@ const Catalog = () => {
   const totalPaginas = Math.max(1, Math.ceil(total / limite));
   const filtrosActivos = Object.values(filtros).filter(Boolean).length;
 
-  const selectClass = "input mt-1.5 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_0.9rem_center] pr-10 cursor-pointer";
+  const selectClass = "input mt-1.5 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237A726A%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_0.9rem_center] pr-10 cursor-pointer";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10 animate-fade-in">
-      <div className="text-center mb-10">
-        <p className="text-xs font-bold tracking-[0.25em] uppercase text-shoe-tan">Explora nuestra colección</p>
-        <h1 className="mt-2 font-serif text-3xl md:text-5xl font-bold text-shoe-900">Catálogo de Calzado</h1>
-        <p className="mt-3 text-shoe-muted flex items-center justify-center gap-2 flex-wrap">
+    <div className="max-w-7xl mx-auto px-4 py-10 animate-rise">
+      <div className="mb-6 md:mb-8">
+        <h1 className="font-serif text-3xl md:text-4xl text-shoe-900">Catálogo</h1>
+        <p className="mt-2 text-shoe-muted flex items-center gap-2 flex-wrap">
           {total} productos disponibles
           {filtrosActivos > 0 && (
             <span className="badge bg-shoe-brown text-white">

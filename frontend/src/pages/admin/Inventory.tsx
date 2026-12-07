@@ -72,7 +72,7 @@ const Inventory = () => {
       'stock_bajo': 'bg-orange-100 text-orange-700',
       'agotado': 'bg-red-100 text-red-700'
     };
-    return `px-2.5 py-1 text-xs font-semibold rounded-full ${map[estado] || 'bg-gray-100'}`;
+    return `px-2.5 py-1 text-xs font-semibold rounded-full ${map[estado] || 'bg-shoe-100'}`;
   };
 
   return (
@@ -97,7 +97,7 @@ const Inventory = () => {
       ) : tab === 'stock' ? (
         <div className="bg-white rounded-2xl border border-shoe-tan/15 overflow-x-auto">
           <div className="p-4 flex">
-            <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value)} className="px-3 py-2 text-sm border border-gray-200 rounded-lg">
+            <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value)} className="px-3 py-2 text-sm border border-shoe-200 rounded-lg">
               <option value="">Todos los estados</option>
               <option value="disponible">Disponible</option>
               <option value="stock_bajo">Stock bajo</option>
@@ -118,7 +118,7 @@ const Inventory = () => {
             </thead>
             <tbody>
               {stock.map(p => (
-                <tr key={p.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={p.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3 font-medium">{p.nombre}</td>
                   <td className="px-4 py-3 text-shoe-muted">{p.sku}</td>
                   <td className="px-4 py-3">{p.categoria?.nombre}</td>
@@ -151,7 +151,7 @@ const Inventory = () => {
             </thead>
             <tbody>
               {movements.map(m => (
-                <tr key={m.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={m.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3 text-shoe-muted">{formatDateTime(m.fecha)}</td>
                   <td className="px-4 py-3">{m.variante?.producto?.nombre || '-'}</td>
                   <td className="px-4 py-3">{m.variante?.talla}/{m.variante?.color}</td>
@@ -159,7 +159,7 @@ const Inventory = () => {
                     <span className={`px-2 py-0.5 text-xs rounded-full font-semibold ${
                       m.tipo === 'entrada' ? 'bg-green-100 text-green-700'
                       : m.tipo === 'salida' ? 'bg-red-100 text-red-700'
-                      : 'bg-blue-100 text-blue-700'
+                      : 'bg-shoe-100 text-shoe-brown'
                     }`}>
                       {m.tipo}
                     </span>
@@ -207,22 +207,22 @@ const Inventory = () => {
 
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-gray-700">Variante ID *</label>
+                <label className="text-sm font-medium text-shoe-700">Variante ID *</label>
                 <input
                   type="number"
                   required
                   value={movementForm.varianteId}
                   onChange={e => setMovementForm({ ...movementForm, varianteId: e.target.value })}
                   placeholder="ID de la variante (ver stock)"
-                  className="mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                  className="mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-gray-700">Tipo</label>
+                <label className="text-sm font-medium text-shoe-700">Tipo</label>
                 <select
                   value={movementForm.tipo}
                   onChange={e => setMovementForm({ ...movementForm, tipo: e.target.value })}
-                  className="mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                  className="mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                 >
                   <option value="entrada">Entrada</option>
                   <option value="salida">Salida</option>
@@ -230,7 +230,7 @@ const Inventory = () => {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium text-shoe-700">
                   Cantidad {movementForm.tipo === 'ajuste' ? '(nuevo stock)' : ''} *
                 </label>
                 <input
@@ -239,16 +239,16 @@ const Inventory = () => {
                   required
                   value={movementForm.cantidad}
                   onChange={e => setMovementForm({ ...movementForm, cantidad: parseInt(e.target.value) || 0 })}
-                  className="mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                  className="mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-gray-700">Motivo</label>
+                <label className="text-sm font-medium text-shoe-700">Motivo</label>
                 <input
                   value={movementForm.motivo}
                   onChange={e => setMovementForm({ ...movementForm, motivo: e.target.value })}
                   placeholder="Ej: reposición, venta, ajuste de inventario"
-                  className="mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg"
+                  className="mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg"
                 />
               </div>
             </div>
@@ -257,7 +257,7 @@ const Inventory = () => {
               <button type="submit" className="px-5 py-2.5 bg-shoe-brown text-white rounded-full text-sm font-semibold hover:bg-shoe-tan transition flex-1">
                 Registrar
               </button>
-              <button type="button" onClick={() => setShowMovement(false)} className="px-5 py-2.5 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-50">
+              <button type="button" onClick={() => setShowMovement(false)} className="px-5 py-2.5 border border-shoe-300 text-shoe-600 rounded-full hover:bg-shoe-50">
                 Cancelar
               </button>
             </div>

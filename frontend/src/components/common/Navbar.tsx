@@ -20,35 +20,29 @@ const Navbar = () => {
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-2 text-sm font-medium transition-colors ${
-      isActive ? 'text-shoe-gold' : 'text-white/80 hover:text-white'
+      isActive ? 'text-shoe-900 underline underline-offset-8 decoration-shoe-tan' : 'text-shoe-600 hover:text-shoe-900'
     }`;
 
   return (
     <>
-      <div className="hidden md:flex bg-shoe-gold text-shoe-900 text-center text-xs font-semibold px-4 py-2 tracking-wide items-center justify-center gap-2 flex-wrap">
+      <div className="hidden md:flex bg-shoe-cream text-shoe-800 text-center text-sm px-4 py-2 items-center justify-center gap-6">
         <span className="inline-flex items-center gap-1.5">
-          <Truck size={14} /> Envío gratis en compras desde S/ 199
+          <Truck size={14} /> Envío gratis desde S/ 199
         </span>
-        <span className="text-shoe-900/40">·</span>
         <span className="inline-flex items-center gap-1.5">
-          <Zap size={14} /> 10% OFF pagando por Yape
+          <Zap size={14} /> 10% de descuento pagando con Yape
         </span>
       </div>
 
-      <nav className="bg-shoe-dark/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-white/5">
+      <nav className="bg-shoe-50/95 backdrop-blur-md sticky top-0 z-50 border-b border-shoe-200">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-14 md:h-16">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-shoe-tan to-shoe-brown flex items-center justify-center text-white shadow-md shrink-0">
+              <span className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-shoe-brown flex items-center justify-center text-white shrink-0">
                 <Sneaker size={20} />
               </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-serif text-base md:text-lg font-bold text-white tracking-tight">
-                  Tienda de <span className="text-shoe-gold">Calzado</span>
-                </span>
-                <span className="hidden md:block text-[10px] text-white/50 tracking-[0.25em] uppercase mt-1">
-                  Calzado con carácter
-                </span>
+              <span className="font-serif text-base md:text-lg font-semibold text-shoe-900 leading-none">
+                Tienda de Calzado
               </span>
             </Link>
 
@@ -63,12 +57,12 @@ const Navbar = () => {
             <div className="flex items-center gap-2">
               <Link
                 to="/carrito"
-                className="hidden md:flex relative p-2.5 rounded-full hover:bg-white/10 transition"
+                className="hidden md:flex relative p-2.5 rounded-full hover:bg-shoe-100 transition"
                 title="Carrito"
               >
-                <ShoppingCart size={21} className="text-white/90" />
+                <ShoppingCart size={21} className="text-shoe-800" />
                 {count > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-shoe-gold text-shoe-900 text-[11px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 animate-pop">
+                  <span className="absolute -top-1 -right-1 bg-shoe-brown text-white text-[11px] font-semibold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1">
                     {count}
                   </span>
                 )}
@@ -78,15 +72,15 @@ const Navbar = () => {
                 <div className="relative">
                   <button
                     onClick={() => setUserMenu(!userMenu)}
-                    className="flex items-center gap-2 text-sm text-white hover:text-shoe-tan transition"
+                    className="flex items-center gap-2 text-sm text-shoe-800 hover:text-shoe-brown transition"
                   >
-                    <span className="w-8 h-8 rounded-full bg-gradient-to-br from-shoe-tan to-shoe-brown flex items-center justify-center font-bold text-white shadow-inner">
+                    <span className="w-8 h-8 rounded-full bg-shoe-cream flex items-center justify-center font-semibold text-shoe-800">
                       {user.nombre[0]}{user.apellido ? user.apellido[0] : ''}
                     </span>
                     <span className="hidden lg:block">{user.nombre.split(' ')[0]}</span>
                   </button>
                   {userMenu && (
-                    <div className="absolute right-0 top-full mt-3 w-56 bg-white rounded-2xl shadow-lift border border-shoe-200 py-2 z-50 animate-fade-in origin-top-right">
+                    <div className="absolute right-0 top-full mt-3 w-56 bg-white rounded-2xl shadow-lift border border-shoe-200 py-2 z-50 animate-rise origin-top-right">
                       <div className="px-4 py-2 border-b border-shoe-100">
                         <p className="text-sm font-bold text-shoe-900 text-left">
                           {user.nombre} {user.apellido}
@@ -111,10 +105,10 @@ const Navbar = () => {
                 </div>
               ) : (
                 <div className="hidden md:flex items-center gap-2">
-                  <Link to="/login" className="px-4 py-2 text-sm text-white/85 hover:text-white transition">
+                  <Link to="/login" className="px-4 py-2 text-sm text-shoe-700 hover:text-shoe-900 transition">
                     Iniciar sesión
                   </Link>
-                  <Link to="/registro" className="px-4 py-2 text-sm bg-shoe-gold text-shoe-900 rounded-full font-semibold hover:bg-amber-400 transition shadow-md">
+                  <Link to="/registro" className="px-4 py-2 text-sm bg-shoe-dark text-white rounded-full font-medium hover:bg-shoe-800 transition">
                     Registrarse
                   </Link>
                 </div>

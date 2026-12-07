@@ -106,7 +106,7 @@ const Promotions = () => {
     await load();
   };
 
-  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
+  const inputClass = "mt-1 w-full px-3 py-2 text-sm border border-shoe-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-shoe-tan";
 
   const isActive = (p: Promotion) =>
     p.activo && new Date(p.fechaInicio) <= new Date() && new Date(p.fechaFin) >= new Date();
@@ -131,26 +131,26 @@ const Promotions = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium text-gray-700">Nombre *</label>
+              <label className="text-sm font-medium text-shoe-700">Nombre *</label>
               <input value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Código promocional</label>
+              <label className="text-sm font-medium text-shoe-700">Código promocional</label>
               <input value={form.codigoPromocional} onChange={e => setForm({ ...form, codigoPromocional: e.target.value })} className={inputClass} placeholder="Ej: VERANO10" />
             </div>
             <div className="md:col-span-2">
-              <label className="text-sm font-medium text-gray-700">Descripción</label>
+              <label className="text-sm font-medium text-shoe-700">Descripción</label>
               <input value={form.descripcion} onChange={e => setForm({ ...form, descripcion: e.target.value })} className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Tipo de descuento</label>
+              <label className="text-sm font-medium text-shoe-700">Tipo de descuento</label>
               <select value={form.tipoDescuento} onChange={e => setForm({ ...form, tipoDescuento: e.target.value })} className={inputClass}>
                 <option value="porcentaje">Porcentaje (%)</option>
                 <option value="monto_fijo">Monto fijo (S/)</option>
               </select>
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Valor de descuento *</label>
+              <label className="text-sm font-medium text-shoe-700">Valor de descuento *</label>
               <input
                 type="number"
                 step="0.01"
@@ -162,30 +162,30 @@ const Promotions = () => {
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Aplica a</label>
+              <label className="text-sm font-medium text-shoe-700">Aplica a</label>
               <select value={form.aplicaA} onChange={e => setForm({ ...form, aplicaA: e.target.value })} className={inputClass}>
                 <option value="producto">Productos específicos</option>
                 <option value="toda_tienda">Toda la tienda</option>
               </select>
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Máximo de usos</label>
+              <label className="text-sm font-medium text-shoe-700">Máximo de usos</label>
               <input type="number" min="0" value={form.maxUsos} onChange={e => setForm({ ...form, maxUsos: e.target.value })} className={inputClass} placeholder="Ilimitado" />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Fecha inicio *</label>
+              <label className="text-sm font-medium text-shoe-700">Fecha inicio *</label>
               <input type="datetime-local" required value={form.fechaInicio} onChange={e => setForm({ ...form, fechaInicio: e.target.value })} className={inputClass} />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Fecha fin *</label>
+              <label className="text-sm font-medium text-shoe-700">Fecha fin *</label>
               <input type="datetime-local" required value={form.fechaFin} onChange={e => setForm({ ...form, fechaFin: e.target.value })} className={inputClass} />
             </div>
           </div>
 
           {form.aplicaA === 'producto' && (
             <div className="mt-4">
-              <label className="text-sm font-medium text-gray-700">Productos incluidos</label>
-              <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto border border-gray-200 rounded-xl p-3">
+              <label className="text-sm font-medium text-shoe-700">Productos incluidos</label>
+              <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto border border-shoe-200 rounded-xl p-3">
                 {products.map(p => (
                   <label key={p.id} className="flex items-center gap-2 text-sm">
                     <input
@@ -213,7 +213,7 @@ const Promotions = () => {
             <button type="submit" disabled={saving} className="px-6 py-2.5 bg-shoe-brown text-white rounded-full font-semibold hover:bg-shoe-tan transition disabled:opacity-50">
               {saving ? 'Guardando...' : 'Guardar'}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-50">
+            <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 border border-shoe-300 text-shoe-600 rounded-full hover:bg-shoe-50">
               Cancelar
             </button>
           </div>
@@ -233,7 +233,7 @@ const Promotions = () => {
                     {p.tipoDescuento === 'porcentaje' ? `${p.valorDescuento}%` : `S/ ${p.valorDescuento}`}
                   </span>
                   <span className={`px-2 py-0.5 text-xs rounded-full ${
-                    activa ? 'bg-green-100 text-green-700' : p.activo ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-200 text-gray-600'
+                    activa ? 'bg-green-100 text-green-700' : p.activo ? 'bg-yellow-100 text-yellow-700' : 'bg-shoe-200 text-shoe-600'
                   }`}>
                     {activa ? 'Activa' : p.activo ? 'Programada' : 'Inactiva'}
                   </span>

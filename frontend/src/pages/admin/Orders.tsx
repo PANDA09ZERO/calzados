@@ -59,7 +59,7 @@ const Orders = () => {
     });
   };
 
-  const inputClass = "px-4 py-2 text-sm border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan";
+  const inputClass = "px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan";
 
   return (
     <div>
@@ -96,7 +96,7 @@ const Orders = () => {
             </thead>
             <tbody>
               {orders.map(o => (
-                <tr key={o.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={o.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3 font-medium">{o.codigo}</td>
                   <td className="px-4 py-3">
                     {o.cliente?.nombre} {o.cliente?.apellido}
@@ -127,7 +127,7 @@ const Orders = () => {
                 <h3 className="font-bold text-lg">{selected.codigo}</h3>
                 <p className="text-sm text-shoe-muted">{formatDateTime(selected.fecha)}</p>
               </div>
-              <button onClick={() => setSelected(null)} className="text-gray-400 hover:text-gray-700 p-1" aria-label="Cerrar">
+              <button onClick={() => setSelected(null)} className="text-shoe-400 hover:text-shoe-700 p-1" aria-label="Cerrar">
                 <X size={18} />
               </button>
             </div>
@@ -143,7 +143,7 @@ const Orders = () => {
                 <select
                   value={selected.estado}
                   onChange={e => updateStatus(selected.id, e.target.value)}
-                  className="mt-1 w-full text-sm border border-gray-200 rounded-lg px-2 py-1.5"
+                  className="mt-1 w-full text-sm border border-shoe-200 rounded-lg px-2 py-1.5"
                 >
                   {estadoOptions.filter(o => o.value).map(o => (
                     <option key={o.value} value={o.value}>{o.label}</option>
@@ -156,7 +156,7 @@ const Orders = () => {
               <h4 className="font-semibold mb-2">Productos</h4>
               <div className="space-y-2">
                 {(selected.items || []).map(item => (
-                  <div key={item.id} className="flex justify-between text-sm border-b border-gray-100 pb-2">
+                  <div key={item.id} className="flex justify-between text-sm border-b border-shoe-100 pb-2">
                     <span>
                       {item.producto?.nombre}
                       <span className="text-shoe-muted"> ({item.variante?.talla}/{item.variante?.color}) × {item.cantidad}</span>

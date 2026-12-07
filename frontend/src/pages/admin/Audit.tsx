@@ -42,15 +42,15 @@ const Audit = () => {
   useEffect(() => { load(filtroModulo, pagina); }, [filtroModulo, pagina]);
 
   const moduloColors: Record<string, string> = {
-    auth: 'bg-gray-100 text-gray-700',
-    productos: 'bg-blue-100 text-blue-700',
+    auth: 'bg-shoe-100 text-shoe-700',
+    productos: 'bg-shoe-100 text-shoe-brown',
     categorias: 'bg-green-100 text-green-700',
     marcas: 'bg-green-100 text-green-700',
-    inventario: 'bg-purple-100 text-purple-700',
+    inventario: 'bg-shoe-100 text-shoe-brown',
     pedidos: 'bg-orange-100 text-orange-700',
     usuarios: 'bg-red-100 text-red-700',
     promociones: 'bg-yellow-100 text-yellow-700',
-    configuracion: 'bg-indigo-100 text-indigo-700'
+    configuracion: 'bg-shoe-100 text-shoe-brown'
   };
 
   return (
@@ -60,7 +60,7 @@ const Audit = () => {
           <h2 className="font-serif text-xl font-bold text-shoe-dark">Auditoría</h2>
           <p className="text-sm text-shoe-muted">Historial de acciones administrativas</p>
         </div>
-        <select value={filtroModulo} onChange={e => { setFiltroModulo(e.target.value); setPagina(1); }} className="px-4 py-2 text-sm border border-gray-200 rounded-full">
+        <select value={filtroModulo} onChange={e => { setFiltroModulo(e.target.value); setPagina(1); }} className="px-4 py-2 text-sm border border-shoe-200 rounded-full">
           <option value="">Todos los módulos</option>
           {modulos.map(m => <option key={m} value={m}>{m}</option>)}
         </select>
@@ -83,13 +83,13 @@ const Audit = () => {
               </thead>
               <tbody>
                 {logs.map(l => (
-                  <tr key={l.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                  <tr key={l.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                     <td className="px-4 py-3 text-shoe-muted">{formatDateTime(l.fecha)}</td>
                     <td className="px-4 py-3">
                       {l.usuario ? `${l.usuario.nombre} ${l.usuario.apellido}` : 'Sistema'}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${moduloColors[l.modulo] || 'bg-gray-100'}`}>
+                      <span className={`px-2 py-0.5 text-xs rounded-full ${moduloColors[l.modulo] || 'bg-shoe-100'}`}>
                         {l.modulo}
                       </span>
                     </td>

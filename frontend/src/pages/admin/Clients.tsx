@@ -42,9 +42,9 @@ const Clients = () => {
             value={busqueda}
             onChange={e => setBusqueda(e.target.value)}
             placeholder="Buscar cliente..."
-            className="px-4 py-2 text-sm border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan"
+            className="px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none focus:ring-2 focus:ring-shoe-tan"
           />
-          <select value={orden} onChange={e => setOrden(e.target.value)} className="px-4 py-2 text-sm border border-gray-200 rounded-full focus:outline-none">
+          <select value={orden} onChange={e => setOrden(e.target.value)} className="px-4 py-2 text-sm border border-shoe-200 rounded-full focus:outline-none">
             <option value="">Ordenar</option>
             <option value="compras">Por nº de compras</option>
             <option value="gasto">Por total gastado</option>
@@ -69,7 +69,7 @@ const Clients = () => {
             </thead>
             <tbody>
               {clients.map(c => (
-                <tr key={c.id} className="border-b border-gray-100 hover:bg-shoe-cream/30">
+                <tr key={c.id} className="border-b border-shoe-100 hover:bg-shoe-cream/30">
                   <td className="px-4 py-3">
                     <p className="font-medium">{c.nombre} {c.apellido}</p>
                     {c.esFrecuente && (
@@ -88,7 +88,7 @@ const Clients = () => {
                   </td>
                   <td className="px-4 py-3 text-shoe-muted">{formatDate(c.createdAt || '')}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${c.activo ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'}`}>
+                    <span className={`px-2 py-0.5 text-xs rounded-full ${c.activo ? 'bg-green-100 text-green-700' : 'bg-shoe-200 text-shoe-600'}`}>
                       {c.activo ? 'Activo' : 'Inactivo'}
                     </span>
                   </td>

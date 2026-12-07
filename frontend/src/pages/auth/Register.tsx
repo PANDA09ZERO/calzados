@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Sneaker, CreditCard, Package, Gift } from '../../components/common/icons';
 
 const Register = () => {
   const { register } = useAuth();
@@ -48,109 +47,67 @@ const Register = () => {
       });
       navigate('/login', { state: { registro: true } });
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Error al registrarse.');
+      setError(err.response?.data?.error || 'No pudimos crear tu cuenta. Intenta de nuevo.');
     } finally {
       setLoading(false);
     }
   };
 
-  const perks = [
-    { icon: CreditCard, text: 'Pagos fáciles: Yape, Plin y tarjeta' },
-    { icon: Package, text: 'Seguimiento de tus pedidos' },
-    { icon: Gift, text: 'Ofertas solo para miembros' }
-  ];
-
   return (
-    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-10">
-      <div className="grid grid-cols-1 lg:grid-cols-2 max-w-4xl w-full rounded-[2rem] overflow-hidden shadow-lift border border-shoe-100 animate-fade-up bg-white">
-        {/* Panel de marca */}
-        <div className="hidden lg:flex flex-col justify-between bg-gradient-to-br from-shoe-dark to-shoe-brown text-white p-10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-hero-mesh opacity-70" />
-          <div className="relative">
-            <span className="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center">
-              <Sneaker size={24} className="text-shoe-gold" />
-            </span>
-            <h2 className="mt-5 font-serif text-3xl font-bold leading-tight">
-              Únete a la <br />familia
-            </h2>
-            <p className="mt-3 text-white/70 text-sm leading-relaxed">
-              Crea tu cuenta y empieza a comprar calzado con
-              estilo y comfort en pocos pasos.
-            </p>
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-lg bg-white rounded-[2rem] border border-shoe-200 p-7 md:p-9">
+        <h1 className="font-serif text-3xl text-shoe-900">Crear cuenta</h1>
+        <p className="mt-2 text-sm text-shoe-muted">Así guardamos tus pedidos y te avisamos de las ofertas.</p>
+
+        <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="nombre" className="label">Nombre</label>
+              <input id="nombre" name="nombre" value={form.nombre} onChange={handleChange} required className="input" />
+            </div>
+            <div>
+              <label htmlFor="apellido" className="label">Apellido</label>
+              <input id="apellido" name="apellido" value={form.apellido} onChange={handleChange} required className="input" />
+            </div>
           </div>
-          <div className="relative space-y-3 text-sm text-white/85">
-            {perks.map(p => (
-              <div key={p.text} className="flex items-center gap-3 bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3.5">
-                <p.icon size={18} className="text-shoe-gold shrink-0" />
-                {p.text}
-              </div>
-            ))}
+
+          <div>
+            <label htmlFor="email" className="label">Correo</label>
+            <input id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} required className="input" placeholder="tu@correo.com" />
           </div>
-        </div>
 
-        {/* Formulario */}
-        <div className="bg-white p-8 md:p-10">
-          <h1 className="font-serif text-2xl font-bold text-shoe-900">Crear Cuenta</h1>
-          <p className="text-sm text-shoe-muted mt-1">Regístrate para realizar pedidos y ver tu historial</p>
-
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="label">Nombre</label>
-                <input name="nombre" value={form.nombre} onChange={handleChange} required className="input" placeholder="Juan" />
-              </div>
-              <div>
-                <label className="label">Apellido</label>
-                <input name="apellido" value={form.apellido} onChange={handleChange} required className="input" placeholder="Pérez" />
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="label">Email</label>
-              <input name="email" type="email" value={form.email} onChange={handleChange} required className="input" placeholder="tu@email.com" />
+              <label htmlFor="password" className="label">Contraseña</label>
+              <input id="password" name="password" type="password" autoComplete="new-password" value={form.password} onChange={handleChange} required className="input" placeholder="Mínimo 6 caracteres" />
             </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="label">Contraseña</label>
-                <input name="password" type="password" value={form.password} onChange={handleChange} required className="input" placeholder="Mínimo 6 caracteres" />
-              </div>
-              <div>
-                <label className="label">Confirmar</label>
-                <input name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} required className="input" placeholder="Repite la contraseña" />
-              </div>
-            </div>
-
             <div>
-              <label className="label">Teléfono <span className="text-shoe-muted">(opcional)</span></label>
-              <input name="telefono" value={form.telefono} onChange={handleChange} className="input" placeholder="987 654 321" />
+              <label htmlFor="confirmPassword" className="label">Repite la contraseña</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" value={form.confirmPassword} onChange={handleChange} required className="input" />
             </div>
+          </div>
 
-            <div>
-              <label className="label">Dirección <span className="text-shoe-muted">(opcional)</span></label>
-              <input name="direccion" value={form.direccion} onChange={handleChange} className="input" placeholder="Av. Principal 123" />
-            </div>
+          <div>
+            <label htmlFor="telefono" className="label">Teléfono <span className="font-normal text-shoe-muted">(opcional)</span></label>
+            <input id="telefono" name="telefono" value={form.telefono} onChange={handleChange} className="input" placeholder="987 654 321" />
+          </div>
 
-            {error && (
-              <p className="text-sm text-red-600 bg-red-50 rounded-xl p-3">{error}</p>
-            )}
+          <div>
+            <label htmlFor="direccion" className="label">Dirección <span className="font-normal text-shoe-muted">(opcional)</span></label>
+            <input id="direccion" name="direccion" value={form.direccion} onChange={handleChange} className="input" placeholder="Av. Principal 123" />
+          </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full py-3.5"
-            >
-              {loading ? 'Registrando...' : 'Crear cuenta'}
-            </button>
-          </form>
+          {error && <p role="alert" className="text-sm text-red-800 bg-red-50 rounded-xl p-3">{error}</p>}
 
-          <p className="mt-6 text-center text-sm text-shoe-muted">
-            ¿Ya tienes cuenta?{' '}
-            <Link to="/login" className="text-shoe-brown font-bold hover:text-shoe-tan transition">
-              Inicia sesión
-            </Link>
-          </p>
-        </div>
+          <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+            {loading ? 'Creando cuenta…' : 'Crear cuenta'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-shoe-700">
+          ¿Ya tienes cuenta?{' '}
+          <Link to="/login" className="font-semibold text-shoe-brown hover:text-shoe-900">Inicia sesión</Link>
+        </p>
       </div>
     </div>
   );

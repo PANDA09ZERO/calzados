@@ -4,7 +4,7 @@ import {
 } from '../../components/common/icons';
 
 const links = [
-  { to: '/admin', label: 'Dashboard', icon: Chart, end: true },
+  { to: '/admin', label: 'Resumen', icon: Chart, end: true },
   { to: '/admin/productos', label: 'Productos', icon: Package },
   { to: '/admin/pedidos', label: 'Pedidos', icon: ShoppingCart },
   { to: '/admin/clientes', label: 'Clientes', icon: Users },
@@ -16,56 +16,63 @@ const links = [
   { to: '/admin/configuracion', label: 'Configuración', icon: Settings }
 ];
 
+// Escritorio: columna lateral. Celular: fila deslizable arriba.
 const AdminSidebar = () => {
   const location = useLocation();
+  const isActive = (link: (typeof links)[number]) =>
+    link.end ? location.pathname === link.to : location.pathname.startsWith(link.to);
 
   return (
-    <aside className="w-64 bg-gradient-to-b from-shoe-dark to-shoe-brown text-white flex flex-col shrink-0 sticky top-0 h-screen">
-      <div className="p-5 border-b border-white/10">
-        <div className="flex items-center gap-3">
-          <span className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center border border-white/10">
-            <Sneaker size={22} className="text-shoe-gold" />
+    <>
+      <aside className="hidden md:flex w-60 shrink-0 flex-col sticky top-0 h-screen bg-white border-r border-shoe-200 px-4 py-6">
+        <div className="flex items-center gap-3 px-2">
+          <span className="w-10 h-10 rounded-2xl bg-shoe-cream flex items-center justify-center text-shoe-brown">
+            <Sneaker size={20} />
           </span>
-          <div>
-            <p className="font-serif text-base font-bold leading-tight">
-              Tienda de <span className="text-shoe-gold">Calzado</span>
-            </p>
-            <p className="text-[11px] text-white/50 tracking-wide">Panel de administración</p>
+          <div className="leading-tight">
+            <p className="font-serif text-base font-semibold text-shoe-900">Tienda de Calzado</p>
+            <p className="text-xs text-shoe-muted">Administración</p>
           </div>
         </div>
-      </div>
 
-      <nav className="flex-1 py-4 space-y-1 overflow-y-auto px-3">
-        {links.map(link => {
-          const active = link.end
-            ? location.pathname === link.to
-            : location.pathname.startsWith(link.to);
-          return (
+        <nav className="mt-7 flex-1 space-y-1 overflow-y-auto">
+          {links.map(link => (
             <Link
               key={link.to}
               to={link.to}
-              className={`flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl transition-all ${
-                active
-                  ? 'bg-shoe-gold text-shoe-900 font-bold shadow-lg'
-                  : 'text-white/70 hover:bg-white/10 hover:text-white'
+              aria-current={isActive(link) ? 'page' : undefined}
+              className={`flex items-center gap-3 px-3 py-2.5 text-sm rounded-xl transition-colors ${
+                isActive(link)
+                  ? 'bg-shoe-dark text-white font-semibold'
+                  : 'text-shoe-700 hover:bg-shoe-100'
               }`}
             >
-              <link.icon size={17} className={active ? '' : 'opacity-80'} />
+              <link.icon size={17} />
               {link.label}
             </Link>
-          );
-        })}
-      </nav>
+          ))}
+        </nav>
 
-      <div className="p-4 border-t border-white/10">
-        <Link
-          to="/"
-          className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-white/10 hover:bg-white/20 rounded-xl transition"
-        >
+        <Link to="/" className="mt-4 text-center text-sm font-medium text-shoe-700 rounded-xl border border-shoe-200 py-2.5 hover:bg-shoe-100 transition-colors">
           Ver tienda
         </Link>
-      </div>
-    </aside>
+      </aside>
+
+      <nav className="md:hidden px-4 py-3 flex gap-2 overflow-x-auto no-scrollbar bg-white border-b border-shoe-200 sticky top-0 z-40">
+        {links.map(link => (
+          <Link
+            key={link.to}
+            to={link.to}
+            aria-current={isActive(link) ? 'page' : undefined}
+            className={`shrink-0 px-3.5 py-1.5 text-sm rounded-full transition-colors ${
+              isActive(link) ? 'bg-shoe-dark text-white font-semibold' : 'bg-shoe-100 text-shoe-700'
+            }`}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 };
 
